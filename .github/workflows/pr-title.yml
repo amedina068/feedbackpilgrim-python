@@ -3,9 +3,12 @@ name: PR title
 # Checks that the title of a pull request follows Conventional Commits.
 # GitHub makes the release notes from these titles. The job reads only the
 # title through the API. It does not check out or run the code of the pull
-# request, so pull_request_target is safe here.
+# request.
+# It uses `pull_request`, not `pull_request_target`: the job needs only a
+# read token. Since December 2026 each `pull_request_target` run of this
+# workflow ended in a startup failure, so the required check never ran.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
